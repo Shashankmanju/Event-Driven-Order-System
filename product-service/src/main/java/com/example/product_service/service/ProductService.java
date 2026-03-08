@@ -21,6 +21,14 @@ public class ProductService {
     @Autowired
     private ProductRepository productRepository;
 
+    // Get all products
+    public List<ProductDto> getAllProducts() {
+        return productRepository.findAll()
+                .stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
+    }
+
     public ProductDto getProductById(Long id) {
       return productRepository.findById(id)
               .map(this::convertToDTO)
